@@ -1,5 +1,4 @@
 flask>=3.0
 gunicorn>=21.0
 python-dotenv>=1.0
-inference-sdk>=0.9
-opencv-python-headless>=4.8
+requests>=2.28
