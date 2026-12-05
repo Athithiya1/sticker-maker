@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sticker Maker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header>
+  <img src="haio-logo.png" alt="haio" class="brand-logo">
+  <div>
+    <h1>Sticker <span>Maker</span></h1>
+    <p>Upload composite sheets — get individual stickers back.</p>
+  </div>
+</header>
+
+<!-- Upload card -->
+<div class="card">
+  <div id="drop-zone">
+    <input type="file" id="file-input" accept="image/jpeg,image/png" multiple>
+    <span class="upload-icon">🖼️</span>
+    <p><strong>Click to upload</strong> or drag &amp; drop JPG / PNG files</p>
+    <p style="margin-top:4px;font-size:.8rem;">Select multiple sheets at once</p>
+  </div>
+
+  <!-- File queue -->
+  <div id="file-queue">
+    <div class="queue-header">
+      <span id="queue-label">0 files selected</span>
+      <button id="clear-btn" class="btn btn-ghost btn-sm">✕ Clear all</button>
+    </div>
+    <ul id="queue-list"></ul>
+    <button id="add-more-btn" class="btn btn-outline btn-sm" style="margin-top:8px">+ Add more files</button>
+  </div>
+
+  <!-- Progress bar -->
+  <div id="progress-wrap">
+    <div id="progress-bar"><div id="progress-fill"></div></div>
+    <span id="progress-label"></span>
+  </div>
+
+  <div class="action-row">
+    <button id="split-btn" class="btn btn-primary" disabled>
+      <div class="spinner" id="spinner"></div>
+      <span class="btn-label">Split Images</span>
+    </button>
+  </div>
+
+  <p id="status"></p>
+</div>
+
+<!-- Results card -->
+<div class="card" id="results-section">
+  <div class="results-header">
+    <h2>Results <span class="badge" id="results-badge"></span></h2>
+    <button id="download-zip-btn" class="btn btn-primary btn-sm">⬇ Download all as ZIP</button>
+  </div>
+  <div id="results-container"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
